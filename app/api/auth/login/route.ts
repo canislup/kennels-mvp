@@ -3,10 +3,11 @@ import { cookies } from "next/headers";
 import { prisma } from "@/lib/db";
 import bcrypt from "bcrypt";
 import { SignJWT } from "jose";
+import { getJwtSecret } from "@/lib/auth/secret";
 
 export const POST = async (request: NextRequest) => {
   const authFailedMessage = "Invalid email or password";
-  const secret = new TextEncoder().encode(process.env.JWT_SECRET);
+  const secret = getJwtSecret();
 
   // Start
   try {
